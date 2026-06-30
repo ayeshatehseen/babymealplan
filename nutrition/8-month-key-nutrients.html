@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Key Nutrients for an 8-Month-Old</title>
+<style>
+  :root{
+    --bg:#fbf7f2; --card:#ffffff; --ink:#2c2a27; --muted:#6f6a63;
+    --line:#ece4d9; --accent:#e07a5f; --accent2:#81b29a; --warn:#d9a441;
+    --shadow:0 1px 3px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.55;
+  }
+  .wrap{max-width:1040px; margin:0 auto; padding:32px 20px 80px}
+  header h1{font-size:1.9rem; margin:0 0 6px; letter-spacing:-.02em}
+  header p.sub{margin:0; color:var(--muted)}
+  .disclaimer{
+    margin:18px 0 28px; padding:12px 16px; border-radius:12px;
+    background:#fff7ec; border:1px solid #f0e0c0; color:#7a5d1e; font-size:.92rem;
+  }
+  /* Nutrient cards */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; margin:14px 0 8px}
+  .ncard{
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px;
+    box-shadow:var(--shadow); cursor:pointer; transition:transform .12s ease, box-shadow .12s ease, border-color .12s;
+    position:relative;
+  }
+  .ncard:hover{transform:translateY(-2px); box-shadow:0 4px 10px rgba(0,0,0,.08),0 14px 30px rgba(0,0,0,.07)}
+  .ncard.active{border-color:var(--accent); box-shadow:0 0 0 2px rgba(224,122,95,.18),var(--shadow)}
+  .ncard h3{margin:0 0 6px; font-size:1.05rem; display:flex; align-items:center; gap:8px}
+  .dot{width:11px; height:11px; border-radius:50%; flex:0 0 auto}
+  .ncard p{margin:0; font-size:.88rem; color:var(--muted)}
+  .pill{font-size:.68rem; text-transform:uppercase; letter-spacing:.06em; color:var(--accent);
+        font-weight:600; position:absolute; top:14px; right:14px; opacity:0; transition:opacity .12s}
+  .ncard.active .pill{opacity:1}
+
+  h2{font-size:1.25rem; margin:38px 0 6px; letter-spacing:-.01em}
+  .hint{color:var(--muted); font-size:.88rem; margin:0 0 14px}
+
+  /* Controls */
+  .controls{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0 14px}
+  .controls input[type=search]{
+    flex:1 1 220px; min-width:160px; padding:9px 12px; border:1px solid var(--line);
+    border-radius:10px; font-size:.92rem; background:#fff;
+  }
+  .btn{
+    border:1px solid var(--line); background:#fff; color:var(--ink); padding:8px 12px;
+    border-radius:10px; font-size:.85rem; cursor:pointer; transition:background .12s,border-color .12s;
+  }
+  .btn:hover{border-color:var(--accent)}
+  .btn.ghost{color:var(--muted)}
+
+  /* Table */
+  .tablewrap{overflow-x:auto; background:var(--card); border:1px solid var(--line);
+             border-radius:14px; box-shadow:var(--shadow)}
+  table{border-collapse:collapse; width:100%; min-width:760px; font-size:.86rem}
+  th{
+    text-align:left; padding:12px 12px; position:sticky; top:0; background:#fff; cursor:pointer;
+    border-bottom:2px solid var(--line); white-space:nowrap; user-select:none;
+  }
+  th .thwrap{display:flex; align-items:center; gap:7px}
+  th small{display:block; font-weight:400; color:var(--muted); font-size:.66rem; text-transform:none}
+  td{padding:8px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.rank{color:var(--muted); width:34px; font-variant-numeric:tabular-nums; font-size:.78rem}
+  .col-dim{opacity:.28; transition:opacity .15s}
+  .cellhit{background:#fff4ef; border-radius:6px}
+  td.top1{font-weight:600}
+  td.top1 .badge{font-size:.62rem; background:var(--accent2); color:#fff; padding:1px 6px;
+                 border-radius:20px; margin-left:6px; vertical-align:middle}
+  .note{font-size:.78rem; color:var(--muted); margin:8px 4px 0}
+
+  /* Notes accordions */
+  details.acc{
+    background:var(--card); border:1px solid var(--line); border-radius:12px; margin:10px 0;
+    box-shadow:var(--shadow); overflow:hidden;
+  }
+  details.acc summary{
+    padding:14px 16px; cursor:pointer; font-weight:600; list-style:none; display:flex;
+    align-items:center; gap:10px; font-size:1rem;
+  }
+  details.acc summary::-webkit-details-marker{display:none}
+  details.acc summary .chev{margin-left:auto; transition:transform .15s; color:var(--muted)}
+  details.acc[open] summary .chev{transform:rotate(90deg)}
+  details.acc .body{padding:0 18px 14px 18px}
+  details.acc ul{margin:4px 0; padding-left:20px}
+  details.acc li{margin:7px 0; font-size:.9rem}
+  .tag{font-size:.62rem; padding:2px 7px; border-radius:20px; font-weight:600; vertical-align:middle}
+  .tag.safe{background:#fdecea; color:#b3402c}
+  .tag.pair{background:#eaf3ee; color:#3f7a5e}
+  .tag.limit{background:#fbf1dd; color:#9a7320}
+
+  footer{margin-top:46px; color:var(--muted); font-size:.8rem; text-align:center}
+  kbd{background:#fff; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px;
+      padding:1px 6px; font-size:.74rem}
+  @media (max-width:560px){ header h1{font-size:1.5rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Key Nutrients for an 8-Month-Old 🍼</h1>
+    <p class="sub">Breastmilk-fed (expressed by bottle) · what solids now need to cover</p>
+  </header>
+
+  <div class="disclaimer">
+    ⚠️ <strong>Not medical advice.</strong> General nutrition information only. Confirm
+    anything specific — allergens, supplements, your baby's individual needs — with your
+    pediatrician.
+  </div>
+
+  <p class="hint">Tap a nutrient card to spotlight its column in the table below. Tap again to clear.</p>
+  <div class="grid" id="cards"></div>
+
+  <h2>Foods ranked by nutrient</h2>
+  <p class="hint">Highest → lowest density within each column. Click a column header to reverse it; type to highlight a food.</p>
+  <div class="controls">
+    <input type="search" id="search" placeholder="🔍 Highlight a food (e.g. lentils, salmon, egg)…" autocomplete="off">
+    <button class="btn ghost" id="clearAll">Reset view</button>
+  </div>
+  <div class="tablewrap">
+    <table id="foodtable"><thead></thead><tbody></tbody></table>
+  </div>
+  <p class="note">★ = top-ranked food in that column. *Liver: limit to ~once a week (vitamin A).</p>
+
+  <h2>Things to note</h2>
+  <p class="hint">Three groups — expand each.</p>
+  <div id="notes"></div>
+
+  <footer>
+    Saved in your <code>meal_plan</code> project · single self-contained file, works offline.<br>
+    Next ideas: a weekly meal plan or shopping list built from this table.
+  </footer>
+</div>
+
+<script>
+const nutrients = [
+  {key:"Iron", color:"#c0563f", sub:"most critical",
+   why:"Birth iron stores deplete by ~6 mo and breastmilk is low in iron. Vital for brain development and red blood cells.",
+   foods:["Iron-fortified infant cereal","Chicken/beef liver*","Beef / lamb","Lentils","Chickpeas / beans","Tofu","Egg yolk","Spinach (non-heme)","Fortified oatmeal"]},
+  {key:"Zinc", color:"#8a6d3b",
+   why:"Breastmilk zinc drops sharply after 6 mo. Drives growth, immune function and cell repair.",
+   foods:["Beef (red meat)","Liver*","Lamb","Pork","Crab / dark poultry","Lentils / chickpeas","Pumpkin seed (smooth butter)","Yogurt / cheese","Oats"]},
+  {key:"Protein", color:"#9c6b4f",
+   why:"Demand rises with rapid growth. Builds muscle, enzymes and antibodies.",
+   foods:["Beef / poultry","Greek yogurt","Egg","Cheese","Lentils / beans","Tofu","Fish","Smooth nut/seed butters","Peas"]},
+  {key:"DHA / Omega-3", color:"#3d7ea6",
+   why:"Fuels brain and eye/retina development. Breastmilk supplies it only if mom's diet does.",
+   foods:["Salmon","Sardines","Mackerel (Atlantic)","Trout","Egg (DHA-enriched)","Fortified infant cereal","Whole-milk yogurt (low)","—","—"]},
+  {key:"Vitamin D", color:"#d9a441",
+   why:"Breastmilk is low in it — keep the drops going. Needed to absorb calcium and build bone.",
+   foods:["Salmon","Sardines","Mackerel","Egg yolk","Fortified cereal","Trout","Cheese (low)","Egg yolk (low)","—"]},
+  {key:"Iodine", color:"#6a8caf",
+   why:"Supports thyroid hormones that govern brain development.",
+   foods:["Cod / white fish","Plain yogurt","Egg","Cow's-milk cheese","Seaweed (tiny amounts)","Strawberries","Banana (low)","—","—"]},
+  {key:"Vitamin C", color:"#81b29a", sub:"iron helper",
+   why:"Not deficient — but pair it with plant iron to dramatically boost absorption.",
+   foods:["Red bell pepper","Broccoli","Strawberries","Kiwi","Citrus (orange)","Tomato","Sweet potato","Cantaloupe","Peas"]},
+];
+
+const notes = [
+  {title:"Preparation & safety", cls:"safe", tag:"SAFETY", items:[
+    "<strong>No honey before 12 months</strong> — risk of infant botulism.",
+    "<strong>No cow's milk as a drink before 12 months</strong> — but yogurt and cheese as foods are fine now.",
+    "<strong>No added salt or sugar</strong> — immature kidneys; broth and processed meats add up fast.",
+    "<strong>Choking hazards</strong> — no whole nuts/popcorn/round firm foods; quarter grapes & cherry tomatoes lengthwise; offer nut/seed butters thinly, never a stiff spoonful.",
+    "<strong>High-mercury fish to avoid</strong> — shark, swordfish, king mackerel, marlin, bigeye tuna. Stick to salmon, sardines, trout, light tuna in moderation.",
+    "<strong>Liver</strong> — cap at once weekly; too much preformed vitamin A is toxic.",
+    "<strong>Cook meats and eggs thoroughly</strong> and purée/mash or offer in soft, age-appropriate pieces."
+  ]},
+  {title:"Pairing tips", cls:"pair", tag:"PAIRING", items:[
+    "<strong>Plant iron + vitamin C</strong> in the same meal (lentils + bell pepper) can multiply absorption several-fold.",
+    "<strong>Keep dairy/calcium away from iron-rich meals</strong> — calcium competes with iron absorption.",
+    "<strong>Oily fish gives DHA + iron at once</strong> — efficient two-for-one.",
+    "<strong>A little fat aids fat-soluble vitamins</strong> (D, A) — olive oil or full-fat dairy with veggies."
+  ]},
+  {title:"Foods to limit / introduce carefully", cls:"limit", tag:"LIMIT", items:[
+    "<strong>Allergens</strong> (peanut, egg, dairy, soy, wheat, tree nut, fish, sesame) — introduce early but one at a time, a few days apart, to spot reactions.",
+    "<strong>Keep the 400 IU/day vitamin D drops going</strong> — food won't fully cover it.",
+    "<strong>Moderate nitrate-rich veg</strong> (spinach, beets) if home-prepared — fine in normal amounts, just not the bulk of a meal."
+  ]}
+];
+
+// ---- Build nutrient cards
+const cardsEl = document.getElementById('cards');
+let activeCol = null;
+nutrients.forEach((n,i)=>{
+  const c = document.createElement('div');
+  c.className='ncard'; c.dataset.col=i;
+  c.innerHTML = `<span class="pill">spotlighted</span>
+    <h3><span class="dot" style="background:${n.color}"></span>${n.key}${n.sub?` <small style="font-weight:400;color:var(--muted);font-size:.72rem">· ${n.sub}</small>`:''}</h3>
+    <p>${n.why}</p>`;
+  c.addEventListener('click',()=>toggleCol(i));
+  cardsEl.appendChild(c);
+});
+
+// ---- Build table
+const thead = document.querySelector('#foodtable thead');
+const tbody = document.querySelector('#foodtable tbody');
+const sortDir = nutrients.map(()=>1); // 1 = high→low, -1 reversed
+
+function renderTable(){
+  // header
+  let h = '<tr><th></th>';
+  nutrients.forEach((n,i)=>{
+    h += `<th data-col="${i}" class="${activeCol!==null&&activeCol!==i?'col-dim':''}">
+      <div class="thwrap"><span class="dot" style="background:${n.color}"></span>${n.key}${sortDir[i]===-1?' ↑':''}</div>
+      ${n.sub?`<small>${n.sub}</small>`:''}</th>`;
+  });
+  h += '</tr>';
+  thead.innerHTML = h;
+  thead.querySelectorAll('th[data-col]').forEach(th=>{
+    th.addEventListener('click',()=>{ const i=+th.dataset.col; sortDir[i]*=-1; renderTable(); });
+  });
+
+  // rows
+  const maxRows = Math.max(...nutrients.map(n=>n.foods.length));
+  let body='';
+  for(let r=0;r<maxRows;r++){
+    body += `<tr><td class="rank">${r+1}</td>`;
+    nutrients.forEach((n,i)=>{
+      const list = sortDir[i]===1 ? n.foods : n.foods.slice().reverse();
+      const food = list[r] ?? '';
+      const dim = activeCol!==null&&activeCol!==i ? 'col-dim':'';
+      const isTop = sortDir[i]===1 && r===0 && food && food!=='—';
+      body += `<td class="${dim} ${isTop?'top1':''}" data-col="${i}" data-food="${food.toLowerCase()}">${food}${isTop?'<span class="badge">★ top</span>':''}</td>`;
+    });
+    body += '</tr>';
+  }
+  tbody.innerHTML = body;
+  applySearch();
+}
+
+function toggleCol(i){
+  activeCol = (activeCol===i)?null:i;
+  document.querySelectorAll('.ncard').forEach(c=>c.classList.toggle('active', +c.dataset.col===activeCol));
+  renderTable();
+}
+
+// ---- Search highlight
+const search = document.getElementById('search');
+function applySearch(){
+  const q = search.value.trim().toLowerCase();
+  tbody.querySelectorAll('td[data-food]').forEach(td=>{
+    const hit = q && td.dataset.food.includes(q);
+    td.classList.toggle('cellhit', !!hit);
+  });
+}
+search.addEventListener('input', applySearch);
+
+document.getElementById('clearAll').addEventListener('click',()=>{
+  activeCol=null; search.value='';
+  document.querySelectorAll('.ncard').forEach(c=>c.classList.remove('active'));
+  sortDir.forEach((_,i)=>sortDir[i]=1);
+  renderTable();
+});
+
+// ---- Notes
+const notesEl = document.getElementById('notes');
+notes.forEach((n,idx)=>{
+  const d=document.createElement('details'); d.className='acc'; if(idx===0)d.open=true;
+  let lis = n.items.map(it=>`<li>${it}</li>`).join('');
+  d.innerHTML = `<summary><span class="tag ${n.cls}">${n.tag}</span>${n.title}<span class="chev">▶</span></summary>
+                 <div class="body"><ul>${lis}</ul></div>`;
+  notesEl.appendChild(d);
+});
+
+renderTable();
+</script>
+</body>
+</html>

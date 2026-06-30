@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30-Day Porridge Plan · 8-Month-Old</title>
+<style>
+  :root{
+    --bg:#fbf7f2; --card:#fff; --ink:#2c2a27; --muted:#6f6a63; --line:#ece4d9;
+    --accent:#e07a5f; --good:#81b29a; --shadow:0 1px 3px rgba(0,0,0,.06),0 8px 22px rgba(0,0,0,.05);
+    --egg:#e9b949; --dairy:#5a9bd4; --fish:#3fa6a0; --soy:#9b7cc4; --peanut:#bd8b5a; --new:#e07a5f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.5}
+  .wrap{max-width:1180px;margin:0 auto;padding:30px 18px 90px}
+  header h1{font-size:1.85rem;margin:0 0 4px;letter-spacing:-.02em}
+  header p.sub{margin:0;color:var(--muted)}
+  .disclaimer{margin:16px 0 22px;padding:11px 15px;border-radius:12px;background:#fff7ec;
+              border:1px solid #f0e0c0;color:#7a5d1e;font-size:.9rem}
+
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:1.25rem}
+  .stat span{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+
+  /* rules / master method */
+  details.master{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 20px;box-shadow:var(--shadow);overflow:hidden}
+  details.master summary{padding:14px 16px;cursor:pointer;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center}
+  details.master summary::-webkit-details-marker{display:none}
+  details.master summary .chev{margin-left:auto;transition:transform .15s;color:var(--muted)}
+  details.master[open] summary .chev{transform:rotate(90deg)}
+  details.master .body{padding:0 18px 16px}
+  details.master ol{margin:6px 0;padding-left:20px} details.master li{margin:6px 0;font-size:.9rem}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+  .rule{background:#f7f1e8;border-radius:10px;padding:10px 12px;font-size:.82rem}
+  .rule b{color:var(--accent)}
+
+  /* controls */
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 18px}
+  .controls .lbl{font-size:.8rem;color:var(--muted);margin-right:2px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 13px;font-size:.82rem;cursor:pointer;transition:.12s;display:inline-flex;align-items:center;gap:6px}
+  .chip:hover{border-color:var(--accent)}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chip .sw{width:10px;height:10px;border-radius:50%}
+  .btn{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 13px;font-size:.83rem;cursor:pointer}
+  .btn:hover{border-color:var(--accent)}
+
+  /* weeks */
+  .week{margin:26px 0 8px}
+  .wkhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px;border-left:4px solid var(--accent);padding:2px 0 2px 12px;margin-bottom:6px}
+  .wkhead h2{margin:0;font-size:1.2rem}
+  .wkhead .intro{font-size:.85rem;color:var(--muted)}
+  .wkhead .intro b{color:var(--ink)}
+  .wkbanner{font-size:.82rem;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:7px 12px;margin:6px 0 12px;display:flex;flex-wrap:wrap;gap:6px 14px}
+
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+  @media(max-width:980px){.grid{grid-template-columns:repeat(4,1fr)}}
+  @media(max-width:680px){.grid{grid-template-columns:repeat(2,1fr)}}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px;box-shadow:var(--shadow);cursor:pointer;
+       transition:transform .12s,box-shadow .12s,border-color .12s;position:relative;display:flex;flex-direction:column;min-height:138px}
+  .day:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.08),0 14px 28px rgba(0,0,0,.06)}
+  .day.dim{opacity:.25;filter:grayscale(.4)}
+  .day .dnum{font-size:.72rem;color:var(--muted);font-weight:600;letter-spacing:.04em}
+  .day .base{font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:var(--good);border-radius:20px;padding:1px 7px;float:right}
+  .day .base.oats{background:#c79a4f}.day .base.quinoa{background:#a07cc4}
+  .day .base.brownrice{background:#9c6b4f}.day .base.bread{background:#c08a5a}
+  .day h4{margin:6px 0 4px;font-size:.84rem;line-height:1.25}
+  .day .ing{font-size:.72rem;color:var(--muted);flex:1}
+  .badges{display:flex;flex-wrap:wrap;gap:3px;margin-top:7px}
+  .bdg{font-size:.6rem;font-weight:700;color:#fff;border-radius:5px;padding:1px 5px;letter-spacing:.02em}
+  .bdg.new{background:var(--new)} .bdg.egg{background:var(--egg);color:#5a4708}
+  .bdg.dairy{background:var(--dairy)} .bdg.fish{background:var(--fish)}
+  .bdg.soy{background:var(--soy)} .bdg.peanut{background:var(--peanut)}
+  .bdg.help{background:#7bbf6a} .bdg.wheat{background:#c79a4f;color:#4a3a12}
+  .optfruit{font-size:.7rem;color:#b65a33;margin-top:5px;font-weight:600}
+  .fg{font-size:.63rem;color:var(--muted);margin-top:5px;letter-spacing:.01em}
+  .grouptbl td{padding:6px 4px} .grouptbl td:first-child{white-space:nowrap}
+  .done-dot{position:absolute;top:9px;right:9px;width:16px;height:16px;border-radius:50%;border:2px solid var(--line);background:#fff}
+  .day.done{border-color:var(--good)} .day.done .done-dot{background:var(--good);border-color:var(--good)}
+  .day.done::after{content:"✓";position:absolute;top:7px;right:11px;color:#fff;font-size:.7rem;font-weight:700}
+
+  /* modal */
+  .overlay{position:fixed;inset:0;background:rgba(40,36,32,.5);display:none;align-items:flex-start;justify-content:center;padding:30px 16px;z-index:50;overflow:auto}
+  .overlay.show{display:flex}
+  .modal{background:var(--card);border-radius:18px;max-width:560px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden}
+  .modal .top{padding:18px 22px;background:linear-gradient(135deg,#fff,#fbf3ec);border-bottom:1px solid var(--line)}
+  .modal .top .dnum{font-size:.74rem;color:var(--muted);font-weight:600}
+  .modal .top h3{margin:4px 0 2px;font-size:1.25rem}
+  .modal .top .baseinfo{font-size:.82rem;color:var(--muted)}
+  .modal .mbody{padding:18px 22px;max-height:62vh;overflow:auto}
+  .modal h5{margin:14px 0 7px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+  .modal h5:first-child{margin-top:0}
+  .ingtable{width:100%;border-collapse:collapse;font-size:.85rem}
+  .ingtable td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+  .ingtable td.amt{color:var(--muted);white-space:nowrap;width:74px}
+  .ingtable td.role{color:var(--good);font-size:.74rem;text-align:right;white-space:nowrap}
+  .covers{display:flex;flex-wrap:wrap;gap:5px}
+  .cov{font-size:.68rem;background:#eef4f0;color:#3f7a5e;border-radius:20px;padding:2px 9px;font-weight:600}
+  .steps{margin:0;padding-left:18px} .steps li{margin:6px 0;font-size:.86rem}
+  .mnote{margin-top:12px;background:#fff7ec;border:1px solid #f0e0c0;color:#7a5d1e;border-radius:10px;padding:9px 12px;font-size:.82rem}
+  .modal .foot{padding:12px 22px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}
+  .modal .foot .markbtn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.85rem}
+  .modal .foot .markbtn.is{background:var(--good);color:#fff;border-color:var(--good)}
+  .modal .closex{margin-left:auto;background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--muted)}
+
+  /* notes */
+  .endnotes{margin-top:34px}
+  details.acc{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:9px 0;box-shadow:var(--shadow);overflow:hidden}
+  details.acc summary{padding:13px 16px;cursor:pointer;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center}
+  details.acc summary::-webkit-details-marker{display:none}
+  details.acc .chev{margin-left:auto;color:var(--muted);transition:transform .15s}
+  details.acc[open] .chev{transform:rotate(90deg)}
+  details.acc .body{padding:0 18px 14px} details.acc li{margin:7px 0;font-size:.9rem}
+  /* shopping list */
+  details.shop{background:var(--card);border:1px solid var(--line);border-radius:13px;margin:12px 0 6px;box-shadow:var(--shadow);overflow:hidden}
+  details.shop summary{padding:12px 16px;cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px;font-size:.95rem}
+  details.shop summary::-webkit-details-marker{display:none}
+  details.shop .chev{margin-left:auto;color:var(--muted);transition:transform .15s}
+  details.shop[open] .chev{transform:rotate(90deg)}
+  .shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px 18px;padding:2px 18px 6px}
+  .shopcat h6{margin:8px 0 3px;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+  .shopcat ul{margin:0 0 4px;padding-left:16px} .shopcat li{font-size:.83rem;margin:3px 0}
+  .qx{color:var(--muted);font-size:.73rem}
+  .shopnote{padding:6px 18px 14px;font-size:.77rem;color:var(--muted)}
+  footer{margin-top:40px;color:var(--muted);font-size:.8rem;text-align:center}
+  @media print{.controls,.btn,.done-dot,.overlay{display:none!important}.day{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>30-Day Porridge Plan 🥣</h1>
+    <p class="sub">Daily balanced porridge for an 8-month-old · 4 food groups every bowl · 1 new food + 1 allergen each week · a sweet fruit every day 🍓</p>
+  </header>
+
+  <div class="disclaimer">⚠️ <strong>Not medical advice.</strong> A planning template only. Introduce allergens and any new food on a calm morning, one at a time, and discuss timing (especially egg & peanut for higher-risk babies) with your pediatrician. Keep the daily 400&nbsp;IU vitamin&nbsp;D drops going.</div>
+
+  <div class="stats" id="stats"></div>
+
+  <details class="master">
+    <summary>🍚 Master porridge method &amp; the rules this plan follows <span class="chev">▶</span></summary>
+    <div class="body">
+      <ol>
+        <li>Measure <strong>½ tbsp dry rice</strong> (or oats/quinoa on marked days). Rinse; grind a few seconds or cook fully then mash to a smooth-to-slightly-textured porridge.</li>
+        <li>Simmer the base in ~80–100&nbsp;ml unsalted water until very soft — rice ~18&nbsp;min, oats ~8&nbsp;min, quinoa ~15&nbsp;min.</li>
+        <li>Cook the protein separately: lentils/beans very soft; meat &amp; poultry fully cooked then minced/puréed; fish steamed/poached 6–8&nbsp;min and flaked (<em>check for bones</em>); egg fully hard-cooked; tofu warmed &amp; mashed.</li>
+        <li>Steam the vegetable until soft; mash or purée the fruit.</li>
+        <li>Stir everything into the warm base; thin with expressed breastmilk or cooled boiled water to a soft dropping consistency.</li>
+        <li>Add dairy (yogurt/cheese) and nut butter <strong>off the heat</strong>, once warm-not-hot — never boil yogurt; thin nut butter well so it is not sticky.</li>
+        <li>Finish with ~½ tsp expressed breastmilk or a few drops of olive oil (helps absorb vitamins A &amp; D). Serve warm. <strong>No salt, sugar, or honey.</strong></li>
+      </ol>
+      <div class="rules">
+        <div class="rule"><b>Balanced bowl:</b> every day spans 4 food groups — grains 1–2, meat &amp; alt ½, veg ½, fruit ½ servings.</div>
+        <div class="rule"><b>Grains:</b> rice ½ tbsp as default; brown rice, oats, quinoa &amp; wholemeal bread rotate in for variety &amp; extra fibre/zinc.</div>
+        <div class="rule"><b>Every day</b> covers all 7 nutrient groups: Iron, Zinc, Protein, DHA, Vitamin&nbsp;D, Iodine, Vitamin&nbsp;C.</div>
+        <div class="rule"><b>Variety:</b> no whole-food ingredient repeats more than 3×/week. (A daily pinch of <b>ground flaxseed</b> — natural omega-3, iron &amp; fibre — is the one staple that may appear more often.)</div>
+        <div class="rule"><b>All natural:</b> no fortified infant cereal. Iron from meat / egg / legumes (+ vitamin C); omega-3 from fish, egg &amp; flaxseed; vitamin D from the daily drops.</div>
+        <div class="rule"><b>1 new food / week</b> headlined per week, badged <span class="bdg new">NEW</span> on first appearance.</div>
+        <div class="rule"><b>Allergens:</b> ≥1 per week; once introduced safely it is rotated 1–2× in later weeks. Order: Egg → Dairy → Fish → Soy/Peanut.</div>
+        <div class="rule"><b>Pairing:</b> plant-iron meals include a vitamin-C food; dairy is kept light on the big iron days so it doesn't block iron.</div>
+        <div class="rule"><b>Sweet tooth:</b> every day has an <b>optional sweet fruit</b> stirred in for taste — swap for any sweet fruit baby likes.</div>
+        <div class="rule"><b>Constipation help:</b> days badged <span class="bdg help">💩 TUMMY-EASE</span> add dragon fruit (1–2×/wk) or prune / pear / papaya / kiwi.</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="master">
+    <summary>🍽️ Balanced bowl: the 4 food groups &amp; baby serving sizes <span class="chev">▶</span></summary>
+    <div class="body">
+      <p style="font-size:.9rem;margin:4px 0 10px">Every day in this plan is built as one balanced bowl spanning all four groups. Servings are baby-sized — follow your child's hunger/fullness cues and offer milk feeds separately.</p>
+      <div class="rules">
+        <div class="rule"><b>🍚 Grains &amp; alternatives — 1–2 servings.</b> 1 serving ≈ ½ tbsp dry rice/oats/quinoa (≈2 tbsp cooked), or ¼–½ slice wholemeal bread. Rotates rice, <b>brown rice</b>, oats, quinoa &amp; <b>wholemeal bread</b>.</div>
+        <div class="rule"><b>🍖 Meat &amp; alternatives — ½ serving.</b> ≈ 1 tbsp minced cooked meat/fish, or ½ egg, or 1 tbsp tofu, or 2 tbsp cooked dhal/lentils/beans, or 1 tbsp yogurt/cheese.</div>
+        <div class="rule"><b>🥦 Vegetables — ½ serving.</b> ≈ 1 tbsp cooked, mashed or puréed vegetable.</div>
+        <div class="rule"><b>🍓 Fruit — ½ serving.</b> ≈ 1 tbsp mashed/puréed fruit — the daily optional sweet fruit fills this.</div>
+      </div>
+    </div>
+  </details>
+
+  <div class="controls">
+    <span class="lbl">Filter:</span>
+    <button class="chip on" data-f="all">All 30 days</button>
+    <button class="chip" data-f="new">🆕 New-food days</button>
+    <button class="chip" data-f="egg"><span class="sw" style="background:var(--egg)"></span>Egg</button>
+    <button class="chip" data-f="dairy"><span class="sw" style="background:var(--dairy)"></span>Dairy</button>
+    <button class="chip" data-f="fish"><span class="sw" style="background:var(--fish)"></span>Fish</button>
+    <button class="chip" data-f="soy"><span class="sw" style="background:var(--soy)"></span>Soy</button>
+    <button class="chip" data-f="peanut"><span class="sw" style="background:var(--peanut)"></span>Peanut</button>
+    <button class="chip" data-f="wheat"><span class="sw" style="background:#c79a4f"></span>Wheat</button>
+    <button class="chip" data-f="oats">Oats days</button>
+    <button class="chip" data-f="quinoa">Quinoa days</button>
+    <button class="chip" data-f="help"><span class="sw" style="background:#7bbf6a"></span>💩 Tummy-ease days</button>
+    <button class="btn" onclick="window.print()">🖨️ Print</button>
+  </div>
+
+  <div id="weeks"></div>
+
+  <div class="endnotes">
+    <h2 style="font-size:1.2rem">Things to note</h2>
+    <div id="notes"></div>
+  </div>
+
+  <footer>Saved in your <code>meal_plan</code> project · self-contained, works offline · tap any day for the full recipe &amp; method. Day-done ticks are saved in your browser.</footer>
+</div>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+
+<script>
+const DOW=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+// role helper labels
+const R={
+  rice:"Base · energy", brownrice:"Base · energy · fibre", bread:"Base · energy (wheat)", oats:"Base · Zinc", quinoa:"Base · Protein",
+  lentil:"Iron · Zinc · Protein", chickpea:"Iron · Zinc · Protein", beans:"Iron · Zinc · Protein", moong:"Iron · Zinc · Protein",
+  beef:"Iron · Zinc · Protein", lamb:"Iron · Zinc · Protein", chicken:"Iron · Zinc · Protein",
+  tofu:"Iron · Protein · Zinc", egg:"Iron · Vit D · Protein · Iodine · DHA*", flax:"Omega-3 (ALA) · Iron · Fibre",
+  salmon:"DHA · Vit D · Protein · Iodine", sardines:"DHA · Vit D · Iodine · Calcium", cod:"Iodine · Protein",
+  yogurt:"Protein · Zinc · Iodine", cheese:"Protein · Zinc · Iodine", peanut:"Protein · Healthy fat",
+  sweetpotato:"Vitamin C", broccoli:"Vitamin C", pepper:"Vitamin C", tomato:"Vitamin C", carrot:"Vitamin A · Vit C",
+  peas:"Vitamin C · Protein", kiwi:"Vitamin C", strawberry:"Vitamin C · Iodine", banana:"Iodine", melon:"Vitamin C"
+};
+const ALL7=["Iron","Zinc","Protein","DHA","Vitamin D","Iodine","Vitamin C"];
+
+// each day: d, base, title, ings[[name,amt,roleKey]], allergens[], newf[], note, steps[]
+const days=[
+ // ===== WEEK 1 — intro EGG =====
+ {d:1,base:"rice",title:"Lentil & Carrot Rice",ings:[["Rice (½ tbsp dry)","½ tbsp","rice"],["Red lentils","2 tsp","lentil"],["Ground flaxseed","¼ tsp","flax"],["Carrot purée","1 tbsp","carrot"]],allergens:[],newf:["Red lentils","Ground flaxseed","Carrot"],steps:["Simmer rice + rinsed red lentils together until both collapse and soften.","Stir in the ground flaxseed and steamed carrot purée; thin with breastmilk.","Fold the mashed dragon fruit through off the heat. Finish with a few drops of olive oil."],note:"Gentle starter day. Lentils are first up; a pinch of ground flaxseed adds natural plant omega-3, iron & fibre (and eases constipation) — both are low-allergy. No iodine-rich food today — breastmilk covers iodine on lighter days. Watch 2–3 days before the next new food."},
+ {d:2,base:"rice",title:"Egg-Yolk Lentil & Broccoli Porridge",ings:[["Rice","½ tbsp","rice"],["Red lentils","2 tsp","lentil"],["Hard-cooked egg yolk, mashed","½ yolk","egg"],["Ground flaxseed","¼ tsp","flax"],["Broccoli purée","1 tbsp","broccoli"]],allergens:[["EGG","egg"]],newf:["Egg yolk"],steps:["Cook rice + lentils to a soft porridge.","Hard-boil an egg, take ½ the yolk and mash smooth; stir through the warm porridge.","Add steamed broccoli purée + flaxseed; loosen with breastmilk.","Fold mashed banana through off the heat."],note:"⚠️ FIRST ALLERGEN — Egg. Introduce the yolk on a calm morning, offer a small amount, and watch ~2 hours for any reaction. Only new food today."},
+ {d:3,base:"rice",title:"Egg-Yolk Lentil & Broccoli Bowl",ings:[["Rice","½ tbsp","rice"],["Red lentils","2 tsp","lentil"],["Hard-cooked egg yolk, mashed","½ yolk","egg"],["Ground flaxseed","¼ tsp","flax"],["Broccoli purée","1 tbsp","broccoli"]],allergens:[["EGG","egg"]],newf:[],steps:["Cook rice + lentils to a soft porridge.","Mash ½ a hard-cooked egg yolk and stir through the warm porridge.","Add steamed broccoli purée + flaxseed; loosen with breastmilk.","Fold mashed banana through off the heat."],note:"Egg yolk again the day after it was introduced, to confirm it's well tolerated (same bowl as Day 2). No new food today."},
+ {d:4,base:"rice",title:"Moong Lentil & Pepper Bowl",ings:[["Rice","½ tbsp","rice"],["Moong lentils (mung dal)","2 tsp","moong"],["Ground flaxseed","¼ tsp","flax"],["Red bell pepper purée","1 tbsp","pepper"]],allergens:[],newf:["Moong lentils"],steps:["Cook rice + rinsed moong lentils (mung dal) until both are very soft.","Stir in the ground flaxseed and steamed red bell pepper purée; thin with breastmilk.","Fold mashed banana through off the heat."],note:"New food: moong lentils (mung dal) — a gentle, easy-to-digest plant source of iron, zinc & protein. Vitamin-C pepper helps the body absorb the plant iron."},
+ {d:5,base:"oats",title:"Chickpea Oat Porridge",ings:[["Oats (½ tbsp dry)","½ tbsp","oats"],["Chickpeas, skinned & mashed","2 tsp","chickpea"],["Ground flaxseed","¼ tsp","flax"],["Red bell pepper purée","1 tbsp","pepper"]],allergens:[],newf:["Chickpeas","Oats base"],steps:["Cook oats until creamy.","Steam chickpeas very soft, slip off skins, mash and stir in with the flaxseed.","Add steamed red bell pepper purée; thin with breastmilk.","Top with mashed strawberry off the heat."],note:"Oats are today's base (extra zinc). Pair plant-iron chickpeas with vitamin-C pepper & strawberry to boost iron uptake."},
+ {d:6,base:"rice",title:"Beef & Egg Greens Bowl",ings:[["Rice","½ tbsp","rice"],["Beef, puréed","2 tsp","beef"],["Hard-cooked egg, mashed","½ egg","egg"],["Broccoli purée","1 tbsp","broccoli"],["Cantaloupe, mashed","1 tbsp","melon"]],allergens:[["EGG","egg"]],newf:["Beef"],steps:["Cook rice soft; stir in puréed beef.","Add mashed egg and steamed broccoli.","Finish with mashed cantaloupe and a drizzle of olive oil."],note:"Beef is this week's new red-meat iron source. Egg's final rotation this week (3×, after Days 2 & 3) with vitamin-C greens & melon."},
+ {d:7,base:"brownrice",title:"Chickpea Sweet-Potato Mash",ings:[["Brown rice","½ tbsp","brownrice"],["Chickpeas, skinned","2 tsp","chickpea"],["Ground flaxseed","¼ tsp","flax"],["Strawberry, mashed","1 tbsp","strawberry"],["Sweet potato purée","1 tbsp","sweetpotato"]],allergens:[],newf:["Brown rice"],steps:["Cook the brown rice until very soft (it takes longer than white rice), then mash.","Mash skinned chickpeas with steamed sweet potato; stir in with flaxseed.","Top with mashed strawberry; thin with breastmilk."],note:"New grain: brown rice (more fibre than white — also gentle on constipation). Vitamin-C strawberry helps absorb the chickpea iron."},
+
+ // ===== WEEK 2 — intro DAIRY =====
+ {d:8,base:"rice",title:"Yogurt & Lentil Porridge",ings:[["Rice","½ tbsp","rice"],["Red lentils","2 tsp","lentil"],["Plain whole-milk yogurt","1 tbsp","yogurt"],["Ground flaxseed","¼ tsp","flax"],["Red bell pepper purée","1 tbsp","pepper"]],allergens:[["DAIRY","dairy"]],newf:["Plain yogurt"],steps:["Cook rice + lentils to a soft porridge; stir in flaxseed.","Let it cool to warm, then stir in plain yogurt OFF the heat.","Add pepper purée."],note:"⚠️ NEW ALLERGEN — Dairy. Introduce plain unsweetened yogurt in the morning and watch for a reaction. Add it off the heat so it doesn't curdle."},
+ {d:9,base:"oats",title:"Lamb & Egg Oat Bowl",ings:[["Oats","½ tbsp","oats"],["Lamb, finely puréed","2 tsp","lamb"],["Hard-cooked egg, mashed","½ egg","egg"],["Tomato purée","1 tbsp","tomato"],["Green peas, mashed","1 tbsp","peas"]],allergens:[["EGG","egg"]],newf:["Lamb"],steps:["Cook oats creamy.","Simmer lamb until fully cooked; purée smooth and stir in.","Add mashed egg, tomato and peas."],note:"Egg rotated (already safe). Lamb is the new red-meat iron source this week."},
+ {d:10,base:"rice",title:"White Bean & Yogurt Mash",ings:[["Rice","½ tbsp","rice"],["White beans, skinned & mashed","2 tsp","beans"],["Ground flaxseed","¼ tsp","flax"],["Plain yogurt","1 tbsp","yogurt"],["Broccoli purée","1 tbsp","broccoli"]],allergens:[["DAIRY","dairy"]],newf:["White beans"],steps:["Cook rice soft.","Steam beans very soft, slip skins, mash and stir in with flaxseed.","Stir yogurt in off the heat; add broccoli."],note:"Dairy rotated. New food: white beans — another gentle plant iron/zinc source."},
+ {d:11,base:"quinoa",title:"Beef, Cheese & Broccoli Quinoa",ings:[["Quinoa","½ tbsp","quinoa"],["Beef, puréed","2 tsp","beef"],["Mild grated cheese","1 tsp","cheese"],["Ground flaxseed","¼ tsp","flax"],["Broccoli purée","1 tbsp","broccoli"],["Kiwi, mashed","1 tsp","kiwi"]],allergens:[["DAIRY","dairy"]],newf:["Mild cheese"],steps:["Cook quinoa soft and mash.","Stir in puréed beef + flaxseed + broccoli.","Melt a little grated cheese through the warm porridge; serve with a little kiwi."],note:"Dairy rotated as cheese (new form). Keep cheese portions tiny — naturally salty. Broccoli covers the vegetable group."},
+ {d:12,base:"brownrice",title:"Chickpea & Egg Bowl",ings:[["Brown rice","½ tbsp","brownrice"],["Chickpeas, skinned","2 tsp","chickpea"],["Hard-cooked egg, mashed","½ egg","egg"],["Strawberry, mashed","1 tbsp","strawberry"],["Sweet potato purée","1 tbsp","sweetpotato"]],allergens:[["EGG","egg"]],newf:[],steps:["Cook the brown rice until very soft, then mash.","Mash chickpeas and stir in with mashed egg.","Add strawberry + sweet potato."],note:"Egg's 2nd rotation this week. Brown-rice base adds fibre; vitamin-C fruit boosts the chickpea iron."},
+ {d:13,base:"bread",title:"Lamb & Pepper Bread Porridge",ings:[["Wholemeal bread, soaked & mashed","¼–½ slice","bread"],["Lamb, puréed","2 tsp","lamb"],["Ground flaxseed","¼ tsp","flax"],["Banana, mashed","1 tbsp","banana"],["Red bell pepper purée","1 tbsp","pepper"]],allergens:[["WHEAT","wheat"]],newf:["Wholemeal bread (wheat)"],steps:["Tear ¼–½ slice soft wholemeal bread; soak in warm expressed breastmilk or cooled boiled water and mash to a smooth porridge (or offer as soft fingers alongside).","Stir in puréed lamb + flaxseed + pepper purée.","Fold mashed banana through off the heat."],note:"⚠️ NEW ALLERGEN — Wheat (gluten). Introduce wholemeal bread on a calm morning and watch. Bread is today's grain alternative to rice."},
+ {d:14,base:"rice",title:"Lentil Pea Comfort Bowl",ings:[["Rice","½ tbsp","rice"],["Red lentils","2 tsp","lentil"],["Ground flaxseed","¼ tsp","flax"],["Banana, mashed","1 tbsp","banana"],["Green peas, mashed","1 tbsp","peas"]],allergens:[],newf:[],steps:["Cook rice + lentils soft.","Stir in flaxseed; thin with breastmilk.","Fold in mashed banana + peas."],note:"Gentle allergen-free close to week 2 — lets any reactions settle before week 3's fish."},
+
+ // ===== WEEK 3 — intro FISH =====
+ {d:15,base:"rice",title:"Salmon & Lentil Porridge",ings:[["Rice","½ tbsp","rice"],["Red lentils","2 tsp","lentil"],["Salmon, steamed & flaked","2 tsp","salmon"],["Broccoli purée","1 tbsp","broccoli"]],allergens:[["FISH","fish"]],newf:["Salmon"],steps:["Cook rice + lentils to a soft porridge.","Steam salmon 6–8 min; flake carefully checking for ANY bones; mash and stir in.","Add broccoli purée; loosen with breastmilk."],note:"⚠️ NEW ALLERGEN — Fish. Salmon brings strong DHA + vitamin D + iodine. Triple-check there are no bones."},
+ {d:16,base:"oats",title:"Chicken & Yogurt Oats",ings:[["Oats","½ tbsp","oats"],["Chicken (dark meat), puréed","2 tsp","chicken"],["Ground flaxseed","¼ tsp","flax"],["Plain yogurt","1 tbsp","yogurt"],["Red bell pepper purée","1 tbsp","pepper"]],allergens:[["DAIRY","dairy"]],newf:["Chicken"],steps:["Cook oats creamy.","Fully cook chicken; purée smooth and stir in with flaxseed.","Stir yogurt in off the heat; add pepper."],note:"Dairy rotated. New food: chicken (dark meat is richer in iron & zinc than breast)."},
+ {d:17,base:"brownrice",title:"Chickpea & Egg Tomato Bowl",ings:[["Brown rice","½ tbsp","brownrice"],["Chickpeas, skinned","2 tsp","chickpea"],["Hard-cooked egg, mashed","½ egg","egg"],["Tomato purée","1 tbsp","tomato"],["Sweet potato purée","1 tbsp","sweetpotato"]],allergens:[["EGG","egg"]],newf:[],steps:["Cook the brown rice until very soft, then mash.","Mash chickpeas + egg; stir in.","Add tomato + sweet potato purée."],note:"Egg rotated. Brown-rice base + iron-rich legume + vitamin-C tomato & sweet potato."},
+ {d:18,base:"quinoa",title:"Beef, Cod & Pea Quinoa",ings:[["Quinoa","½ tbsp","quinoa"],["Beef, puréed","2 tsp","beef"],["Cod, steamed & flaked","2 tsp","cod"],["Ground flaxseed","¼ tsp","flax"],["Green peas, mashed","1 tbsp","peas"],["Kiwi, mashed","1 tsp","kiwi"]],allergens:[["FISH","fish"]],newf:["Cod"],steps:["Cook quinoa soft.","Steam cod, flake checking for bones, mash and stir in with puréed beef.","Add flaxseed + mashed peas; finish with a little kiwi."],note:"New fish: cod (mild, lots of iodine). Peas cover the vegetable group; a pinch of ground flaxseed adds plant omega-3 since cod is lean."},
+ {d:19,base:"rice",title:"Salmon & Lamb Power Bowl",ings:[["Rice","½ tbsp","rice"],["Lamb, puréed","2 tsp","lamb"],["Salmon, flaked","2 tsp","salmon"],["Strawberry, mashed","1 tbsp","strawberry"],["Broccoli purée","1 tbsp","broccoli"]],allergens:[["FISH","fish"]],newf:[],steps:["Cook rice soft.","Stir in puréed lamb + flaked salmon (no bones).","Add strawberry + broccoli."],note:"Salmon rotated. A big iron + DHA day — keep dairy off this bowl so it doesn't block the iron."},
+ {d:20,base:"oats",title:"Lentil & Egg Oats",ings:[["Oats","½ tbsp","oats"],["Red lentils","2 tsp","lentil"],["Hard-cooked egg, mashed","½ egg","egg"],["Banana, mashed","1 tbsp","banana"],["Red bell pepper purée","1 tbsp","pepper"]],allergens:[["EGG","egg"]],newf:[],steps:["Cook oats + lentils soft.","Stir in mashed egg.","Add banana + pepper purée."],note:"Egg's 2nd rotation this week."},
+ {d:21,base:"bread",title:"Chicken & Yogurt Bread Bowl",ings:[["Wholemeal bread, soaked & mashed","¼–½ slice","bread"],["Chicken, puréed","2 tsp","chicken"],["Ground flaxseed","¼ tsp","flax"],["Plain yogurt","1 tbsp","yogurt"],["Tomato purée","1 tbsp","tomato"]],allergens:[["DAIRY","dairy"],["WHEAT","wheat"]],newf:[],steps:["Soak ¼–½ slice wholemeal bread in warm breastmilk/water and mash (or offer as soft fingers).","Stir in puréed chicken + flaxseed + tomato.","Add yogurt off the heat."],note:"Wheat rotated (already introduced Day 13) and dairy rotated. Closes week 3 with all introduced allergens in rotation."},
+
+ // ===== WEEK 4 — intro SOY + PEANUT =====
+ {d:22,base:"rice",title:"Tofu & Yogurt Porridge",ings:[["Rice","½ tbsp","rice"],["Silken/soft tofu, mashed","2 tsp","tofu"],["Ground flaxseed","¼ tsp","flax"],["Plain yogurt","1 tbsp","yogurt"],["Red bell pepper purée","1 tbsp","pepper"]],allergens:[["SOY","soy"],["DAIRY","dairy"]],newf:["Tofu"],steps:["Cook rice soft.","Mash soft tofu and warm it through gently; stir in with flaxseed.","Add yogurt off the heat + pepper purée."],note:"⚠️ NEW ALLERGEN — Soy (tofu). Introduce in the morning and watch. Dairy is already safe and rotated here."},
+ {d:23,base:"oats",title:"Salmon & Lentil Oats",ings:[["Oats","½ tbsp","oats"],["Red lentils","2 tsp","lentil"],["Salmon, flaked","2 tsp","salmon"],["Broccoli purée","1 tbsp","broccoli"]],allergens:[["FISH","fish"]],newf:[],steps:["Cook oats + lentils soft.","Steam & flake salmon (no bones); mash and stir in.","Add broccoli; loosen with breastmilk."],note:"Fish rotated. Lentil + salmon = iron + DHA in one bowl."},
+ {d:24,base:"brownrice",title:"Chicken & Egg Sweet-Potato",ings:[["Brown rice","½ tbsp","brownrice"],["Chicken, puréed","2 tsp","chicken"],["Hard-cooked egg, mashed","½ egg","egg"],["Tomato purée","1 tbsp","tomato"],["Sweet potato purée","1 tbsp","sweetpotato"]],allergens:[["EGG","egg"]],newf:[],steps:["Cook the brown rice until very soft, then mash.","Stir in puréed chicken + mashed egg.","Add tomato + sweet potato."],note:"Egg rotated; brown-rice base for extra fibre."},
+ {d:25,base:"quinoa",title:"Peanut-Butter Chickpea Quinoa",ings:[["Quinoa","½ tbsp","quinoa"],["Chickpeas, skinned","2 tsp","chickpea"],["Ground flaxseed","¼ tsp","flax"],["Smooth peanut butter, well thinned","¼ tsp","peanut"],["Sweet potato purée","1 tbsp","sweetpotato"],["Strawberry","1 tbsp","strawberry"]],allergens:[["PEANUT","peanut"]],newf:["Peanut butter"],steps:["Cook quinoa + chickpeas soft and mash; stir in flaxseed + sweet potato and thin well.","Whisk ¼ tsp smooth peanut butter with a little warm water or breastmilk until runny, then stir through.","Serve with mashed strawberry (plus the optional fruit)."],note:"⚠️ NEW ALLERGEN — Peanut. Use only SMOOTH peanut butter thinned to a runny mix (never thick/sticky — choking risk). Sweet potato covers the vegetable group. Introduce on a calm morning and watch."},
+ {d:26,base:"rice",title:"Tofu & Cod Bowl",ings:[["Rice","½ tbsp","rice"],["Soft tofu, mashed","2 tsp","tofu"],["Cod, steamed & flaked","2 tsp","cod"],["Ground flaxseed","¼ tsp","flax"],["Green peas, mashed","1 tbsp","peas"]],allergens:[["SOY","soy"],["FISH","fish"]],newf:[],steps:["Cook rice soft.","Mash tofu; flake cod (check bones); stir both in with flaxseed.","Add mashed peas."],note:"Soy & fish both rotated (both already safe). Ground flaxseed adds plant omega-3; vitamin D comes mainly from the daily drops."},
+ {d:27,base:"oats",title:"Beef & Yogurt Oats",ings:[["Oats","½ tbsp","oats"],["Beef, puréed","2 tsp","beef"],["Ground flaxseed","¼ tsp","flax"],["Plain yogurt","1 tbsp","yogurt"],["Red bell pepper purée","1 tbsp","pepper"]],allergens:[["DAIRY","dairy"]],newf:[],steps:["Cook oats creamy.","Stir in puréed beef + flaxseed.","Add yogurt off the heat + pepper purée."],note:"Dairy rotated. Iron-rich beef with vitamin-C pepper."},
+ {d:28,base:"rice",title:"Salmon & Lentil Greens",ings:[["Rice","½ tbsp","rice"],["Red lentils","2 tsp","lentil"],["Salmon, flaked","2 tsp","salmon"],["Broccoli purée","1 tbsp","broccoli"]],allergens:[["FISH","fish"]],newf:[],steps:["Cook rice + lentils soft.","Steam & flake salmon (no bones); stir in.","Add broccoli."],note:"Fish rotated. Closes week 4 with all four allergen families safely in rotation."},
+
+ // ===== Days 29–30 — bonus =====
+ {d:29,base:"brownrice",title:"Sardine & Chickpea Bowl",ings:[["Brown rice","½ tbsp","brownrice"],["Chickpeas, skinned","2 tsp","chickpea"],["Sardine (boneless), mashed","1 tsp","sardines"],["Tomato purée","1 tbsp","tomato"],["Broccoli purée","1 tbsp","broccoli"]],allergens:[["FISH","fish"]],newf:["Sardines"],steps:["Cook brown rice + chickpeas until very soft, then mash.","Mash a small piece of well-drained boneless sardine; stir in.","Add tomato + broccoli."],note:"Bonus new food: sardines — tiny, soft, oily fish packed with DHA & vitamin D. Use boneless/skinless and a small amount."},
+ {d:30,base:"oats",title:"Celebration Beef, Egg & Yogurt Bowl",ings:[["Oats","½ tbsp","oats"],["Beef, puréed","2 tsp","beef"],["Hard-cooked egg, mashed","½ egg","egg"],["Plain yogurt","1 tbsp","yogurt"],["Red bell pepper purée","1 tbsp","pepper"]],allergens:[["EGG","egg"],["DAIRY","dairy"]],newf:[],steps:["Cook oats creamy.","Stir in puréed beef + mashed egg.","Add yogurt off the heat + pepper purée."],note:"Day 30 🎉 a bowl using favourites now fully introduced. From here, keep rotating these foods and add new textures (soft lumps, finger foods)."},
+];
+
+// optional sweet fruit per day → [name, amount, easesConstipation]
+const optFruit={
+ 1:["Dragon fruit, mashed","1 tbsp",true], 2:["Banana, mashed","1 tbsp",false], 3:["Banana, mashed","1 tbsp",false],
+ 4:["Banana, mashed","1 tbsp",false], 5:["Strawberry, mashed","1 tbsp",false], 6:["Dragon fruit, mashed","1 tbsp",true],
+ 7:["Prune purée","½–1 tsp",true], 8:["Pear purée","1 tbsp",true], 9:["Mango purée","1 tbsp",false],
+ 10:["Dragon fruit, mashed","1 tbsp",true], 11:["Peach purée","1 tbsp",false], 12:["Kiwi, mashed","1–2 tsp",true],
+ 13:["Dragon fruit, mashed","1 tbsp",true], 14:["Prune purée","½–1 tsp",true], 15:["Mango purée","1 tbsp",false],
+ 16:["Dragon fruit, mashed","1 tbsp",true], 17:["Pear purée","1 tbsp",true], 18:["Blueberries, mashed","1 tbsp",false],
+ 19:["Papaya purée","1 tbsp",true], 20:["Dragon fruit, mashed","1 tbsp",true], 21:["Peach purée","1 tbsp",false],
+ 22:["Pear purée","1 tbsp",true], 23:["Dragon fruit, mashed","1 tbsp",true], 24:["Mango purée","1 tbsp",false],
+ 25:["Papaya purée","1 tbsp",true], 26:["Dragon fruit, mashed","1 tbsp",true], 27:["Peach purée","1 tbsp",false],
+ 28:["Prune purée","½–1 tsp",true], 29:["Mango purée","1 tbsp",false], 30:["Dragon fruit, mashed","1 tbsp",true],
+};
+
+const weeksMeta=[
+ {n:1,days:[1,7],title:"Week 1 · Settling in + Egg",intro:"<b>🆕 New:</b> red lentils, carrot, egg, moong lentils, chickpeas, beef, brown rice &nbsp;·&nbsp; <b>⚠️ Allergen introduced:</b> Egg (Day 2)",banner:["First allergen week. Introduce egg yolk Day 2, then continue/rotate egg on Days 3 & 6.","Omega-3 comes from egg + a daily pinch of ground flaxseed until fish arrives in Week 3; vitamin D from the daily drops."]},
+ {n:2,days:[8,14],title:"Week 2 · Dairy + Wheat",intro:"<b>🆕 New:</b> yogurt, lamb, white beans, cheese, brown rice, wholemeal bread &nbsp;·&nbsp; <b>⚠️ Allergens introduced:</b> Dairy (Day 8), Wheat (Day 13)",banner:["Introduce plain yogurt Day 8 and wholemeal bread (wheat) Day 13, each on a separate calm morning.","Dairy rotates Days 10 & 11; egg rotates Days 9 & 12. Stir dairy in off the heat."]},
+ {n:3,days:[15,21],title:"Week 3 · Fish",intro:"<b>🆕 New:</b> salmon, chicken, cod &nbsp;·&nbsp; <b>⚠️ Allergen introduced:</b> Fish (Day 15)",banner:["Introduce salmon Day 15, cod Day 18; rotate salmon Day 19. Always check for bones.","Egg rotated Days 17 & 20; dairy rotated Days 16 & 21; wheat (bread) rotated Day 21."]},
+ {n:4,days:[22,28],title:"Week 4 · Soy + Peanut",intro:"<b>🆕 New:</b> tofu, peanut butter &nbsp;·&nbsp; <b>⚠️ Allergens introduced:</b> Soy (Day 22), Peanut (Day 25)",banner:["Introduce tofu Day 22 and smooth thinned peanut butter Day 25.","Egg, dairy & fish (all safe now) rotate across the week. Big iron+fish days keep dairy off."]},
+ {n:5,days:[29,30],title:"Days 29–30 · Bonus & beyond",intro:"<b>🆕 New:</b> sardines &nbsp;·&nbsp; everything else now in rotation",banner:["Introduce sardines Day 29 (boneless). Day 30 is a celebration bowl of safely-introduced foods.","Next month: thicker textures, soft lumps and first finger foods."]},
+];
+
+const notesData=[
+ {t:"🍽️ Balanced bowl — food groups & servings",items:[
+  "Each day is one balanced bowl across <b>4 food groups</b>: 🍚 grains &amp; alternatives <b>1–2 servings</b>, 🍖 meat &amp; alternatives <b>½ serving</b>, 🥦 vegetables <b>½ serving</b>, 🍓 fruit <b>½ serving</b>. Tap any day to see its breakdown.",
+  "<b>Grains rotate</b> rice, brown rice, oats, quinoa and wholemeal bread — 1 serving ≈ ½ tbsp dry grain (~2 tbsp cooked) or ¼–½ slice bread. Offer 1–2 servings to appetite (the grain base + a slightly bigger portion, or a little extra oats/quinoa).",
+  "<b>Meat &amp; alternatives</b> covers meat, fish, egg, dhal/lentils/beans, tofu and dairy — ½ serving ≈ 1 tbsp minced meat/fish, ½ egg, 1 tbsp tofu/yogurt, or 2 tbsp cooked legumes.",
+  "Servings are baby-sized starting guides — follow hunger/fullness cues, and keep offering <b>milk feeds (breastmilk) separately</b> as the main drink."]},
+ {t:"🌿 All-natural — no fortified cereal",items:[
+  "This plan uses <b>no fortified infant cereal</b>. <b>Iron</b> comes from natural foods — red meat, egg yolk, lentils/chickpeas/beans, tofu — always paired with a vitamin-C food to boost absorption.",
+  "<b>Omega-3 / DHA</b> comes from oily fish (salmon, sardines) 2–3×/week, egg, and a daily pinch of <b>ground flaxseed</b> (plant omega-3 + iron + fibre). DHA is a weekly target — breastmilk also supplies it from your diet.",
+  "<b>Vitamin D</b> is scarce in natural food, so it comes mainly from the <b>daily 400 IU drops</b> (with a bonus on oily-fish & egg-yolk days). Keep the drops going.",
+  "<b>Grind flaxseed</b> (or buy pre-ground) and stir a pinch into the warm porridge — whole flaxseeds pass through undigested. Store ground flax in the fridge/freezer.",
+  "Optional natural booster: a little <b>puréed chicken liver once a week</b> is an outstanding natural source of iron, vitamin D &amp; B12 — limit to once weekly (high in vitamin A)."]},
+ {t:"😋 Sweet tooth & 💩 constipation help",items:[
+  "Every day includes an <b>optional sweet fruit</b> (stirred in at the end or offered alongside) so there's always a sweet taste to win baby over — swap freely for any sweet fruit they love.",
+  "<b>Tummy-ease days</b> (badged 💩) feature <b>dragon fruit 1–2×/week</b> plus rotating <b>prune, pear, papaya and kiwi</b> — all high in fiber and natural sorbitol that softens stools.",
+  "On a blocked day: offer extra water/breastmilk, choose a dragon-fruit/prune/pear day, switch the base to oats or quinoa, and go easy on rice & very ripe banana (both can firm stools).",
+  "Introduce dragon fruit on its own first to be sure it agrees with baby — harmless pink-tinted stool afterwards is normal, not blood.",
+  "Stir fruit in <b>off the heat</b> to keep its vitamin C and natural sweetness."]},
+ {t:"Allergen safety (read first)",items:[
+  "Introduce <b>one new allergen at a time</b>, on a calm morning, and wait ~2 hours then 2–3 days before the next new one — so any reaction is easy to trace.",
+  "Watch for: hives/rash, swelling, vomiting, diarrhoea, or any breathing trouble. <b>Severe reaction → seek emergency care immediately.</b>",
+  "Order here is Egg → Dairy → Wheat → Fish → Soy/Peanut (wheat arrives Day 13 via wholemeal bread). For higher-risk babies (eczema/family history), ask your pediatrician about introducing egg & peanut even earlier.",
+  "Once an allergen is tolerated, keeping it in the diet 1–2×/week (as this plan does) helps maintain tolerance."]},
+ {t:"Preparation & choking safety",items:[
+  "Everything is puréed/mashed and thinned for 8 months. <b>Smooth peanut butter must be runny</b> — never a thick blob.",
+  "<b>Fish:</b> steam/poach and flake carefully checking for bones; avoid high-mercury fish (shark, swordfish, king mackerel, marlin, bigeye tuna).",
+  "<b>Liver</b> isn't in this 30-day rotation, but if you add it, limit to ~once a week (vitamin A).",
+  "Cook all meat, poultry and egg fully. Skin/mash legumes well to avoid hard skins.",
+  "<b>No honey, no added salt or sugar</b>, and no cow's milk as a main drink before 12 months (yogurt & cheese as food are fine)."]},
+ {t:"Pairing & absorption tips",items:[
+  "<b>Plant-iron days</b> (lentils, chickpeas, beans, tofu) always include a vitamin-C food (pepper, broccoli, tomato, strawberry, kiwi) to multiply iron absorption.",
+  "On the big iron + fish days, dairy is left off the bowl — calcium competes with iron.",
+  "A few drops of <b>olive oil or breastmilk</b> at the end help absorb fat-soluble vitamins A & D.",
+  "Oily fish (salmon, sardines) deliver DHA + vitamin D together — the hardest nutrients to get from other foods."]},
+ {t:"Keep going / supplements",items:[
+  "<b>Continue the 400 IU/day vitamin D drops</b> — food alone won't cover it at this age.",
+  "Offer breastmilk as usual; porridge complements, not replaces, milk feeds right now.",
+  "Portions shown are starting guides (a few teaspoons) — follow your baby's hunger and fullness cues.",
+  "After Day 30, rotate these same foods and start thicker textures, soft lumps, and safe finger foods."]},
+];
+
+// ---------- render ----------
+const dayByNum={}; days.forEach(x=>dayByNum[x.d]=x);
+const DONE=JSON.parse(localStorage.getItem("porridgeDone")||"{}");
+
+function baseClass(b){return ({oats:"oats",quinoa:"quinoa",brownrice:"brownrice",bread:"bread"})[b]||"";}
+function baseLabel(b){return ({rice:"Rice",brownrice:"Brown rice",oats:"Oats",quinoa:"Quinoa",bread:"W'meal bread"})[b]||b;}
+
+// ---- food-group breakdown (Grains / Meat & alt / Vegetables / Fruit) ----
+const GROUP={rice:"G",brownrice:"G",oats:"G",quinoa:"G",bread:"G",
+ // ground flaxseed is a fortifying sprinkle, not one of the 4 food groups
+ flaxPlaceholder:null,
+ banana:"F",strawberry:"F",kiwi:"F",melon:"F",
+ sweetpotato:"V",broccoli:"V",pepper:"V",tomato:"V",peas:"V",carrot:"V",
+ beef:"M",lamb:"M",chicken:"M",salmon:"M",cod:"M",sardines:"M",egg:"M",lentil:"M",chickpea:"M",beans:"M",moong:"M",tofu:"M",yogurt:"M",cheese:"M",peanut:"M"};
+const GMETA={G:{icon:"🍚",label:"Grains & alternatives",serv:"1–2 servings"},M:{icon:"🍖",label:"Meat & alternatives",serv:"½ serving"},V:{icon:"🥦",label:"Vegetables",serv:"½ serving"},F:{icon:"🍓",label:"Fruit",serv:"½ serving"}};
+function groupBreakdown(n){
+  const x=dayByNum[n],of=optFruit[n],g={G:[],M:[],V:[],F:[]};
+  x.ings.forEach(i=>{const gr=GROUP[i[2]]; if(gr) g[gr].push(i[0].split("(")[0].split(",")[0].trim());});
+  if(of) g.F.push(cleanFruit(of[0])+" (optional)");
+  return g;
+}
+
+// ---- nutrient coverage from natural foods (no fortified cereal) ----
+const NUT={oats:["Zinc"],quinoa:["Protein"],rice:[],brownrice:[],bread:[],
+ lentil:["Iron","Zinc","Protein"],chickpea:["Iron","Zinc","Protein"],beans:["Iron","Zinc","Protein"],moong:["Iron","Zinc","Protein"],
+ tofu:["Iron","Protein","Zinc"],
+ beef:["Iron","Zinc","Protein"],lamb:["Iron","Zinc","Protein"],chicken:["Iron","Zinc","Protein"],
+ egg:["Iron","Protein","Iodine","Vitamin D","DHA/Omega-3"],
+ salmon:["DHA/Omega-3","Vitamin D","Protein","Iodine"],sardines:["DHA/Omega-3","Vitamin D","Protein","Iodine"],
+ cod:["Iodine","Protein"],
+ yogurt:["Protein","Zinc","Iodine"],cheese:["Protein","Zinc","Iodine"],
+ peanut:["Protein"],flax:["DHA/Omega-3","Iron"],
+ sweetpotato:["Vitamin C"],broccoli:["Vitamin C"],pepper:["Vitamin C"],tomato:["Vitamin C"],peas:["Vitamin C","Protein"],carrot:["Vitamin C"],
+ banana:["Iodine"],strawberry:["Vitamin C","Iodine"],kiwi:["Vitamin C"],melon:["Vitamin C"]};
+function dayCoverage(n){const x=dayByNum[n],of=optFruit[n],s=new Set();
+  x.ings.forEach(i=>(NUT[i[2]]||[]).forEach(t=>s.add(t)));
+  if(of) s.add("Vitamin C");
+  return s;}
+
+// ---- shopping list (auto-built from each week's ingredients) ----
+const SHOP={rice:"Rice",brownrice:"Brown rice",bread:"Wholemeal bread",oats:"Oats",quinoa:"Quinoa",flax:"Ground flaxseed",
+ lentil:"Red lentils",chickpea:"Chickpeas",beans:"White beans",moong:"Moong lentils (mung dal)",tofu:"Soft/silken tofu",
+ beef:"Beef (lean, for purée)",lamb:"Lamb (lean)",chicken:"Chicken (dark meat)",
+ egg:"Eggs",salmon:"Salmon fillet",cod:"Cod fillet",sardines:"Sardines (boneless)",
+ yogurt:"Plain whole-milk yogurt",cheese:"Mild cheese",peanut:"Smooth peanut butter",
+ sweetpotato:"Sweet potato",broccoli:"Broccoli",pepper:"Red bell pepper",tomato:"Tomato",peas:"Green peas",carrot:"Carrot",
+ banana:"Banana",strawberry:"Strawberries",kiwi:"Kiwi",melon:"Cantaloupe"};
+const CAT={rice:0,brownrice:0,bread:0,oats:0,quinoa:0,flax:8, beef:1,lamb:1,chicken:1, salmon:2,cod:2,sardines:2,
+ egg:3, lentil:4,chickpea:4,beans:4,moong:4,tofu:4, yogurt:5,cheese:5,
+ sweetpotato:6,broccoli:6,pepper:6,tomato:6,peas:6,carrot:6, banana:7,strawberry:7,kiwi:7,melon:7, peanut:8};
+const CATLABELS=["🍚 Grains & base","🥩 Meat & poultry","🐟 Fish","🥚 Eggs","🫘 Legumes & tofu","🧀 Dairy","🥦 Vegetables","🍓 Fruit (sweet + 💩 tummy-ease)","🫙 Pantry / extras"];
+const helperSet=new Set(["Dragon fruit","Prune","Pear","Papaya","Kiwi"]);
+function cleanFruit(s){return s.split(",")[0].replace(/ purée$/,"").trim();}
+function shoppingHTML(d0,d1,heading){
+  const cats=CATLABELS.map(()=>new Map());
+  const add=(c,nm)=>{const disp=(c===7&&helperSet.has(nm))?nm+" 💩":nm; cats[c].set(disp,(cats[c].get(disp)||0)+1);};
+  for(let n=d0;n<=d1;n++){
+    const x=dayByNum[n];
+    x.ings.forEach(i=>{const k=i[2]; if(SHOP[k]!==undefined) add(CAT[k],SHOP[k]);});
+    const of=optFruit[n]; if(of) add(7,cleanFruit(of[0]));
+  }
+  let cols="";
+  cats.forEach((m,ci)=>{ if(m.size){ const items=[...m.entries()].map(([nm,ct])=>`<li>${nm} <span class="qx">×${ct}</span></li>`).join("");
+    cols+=`<div class="shopcat"><h6>${CATLABELS[ci]}</h6><ul>${items}</ul></div>`; }});
+  return `<details class="shop" open><summary>🛒 ${heading} grocery list <span class="chev">▶</span></summary>
+    <div class="shopgrid">${cols}</div>
+    <div class="shopnote">×N = how many days that item is used this week. Portions are tiny (tsp–tbsp) — buy fresh in small amounts and freeze purées in ice-cube trays. Always on hand: expressed breastmilk / cooled boiled water, olive oil, and the daily vitamin D drops.</div></details>`;
+}
+
+const weeksEl=document.getElementById("weeks");
+weeksMeta.forEach(w=>{
+  const sec=document.createElement("div");sec.className="week";
+  let cards="";
+  for(let n=w.days[0];n<=w.days[1];n++){
+    const x=dayByNum[n];
+    const of=optFruit[n];
+    const ingNames=x.ings.filter(i=>!["rice","brownrice","bread","oats","quinoa","flax"].includes(i[2])).map(i=>i[0].split(",")[0].split("(")[0].trim()).slice(0,3).join(", ");
+    let bdg="";
+    if(x.newf.length) bdg+=`<span class="bdg new">NEW</span>`;
+    x.allergens.forEach(a=>bdg+=`<span class="bdg ${a[1]}">${a[0]}</span>`);
+    if(of&&of[2]) bdg+=`<span class="bdg help">💩 TUMMY-EASE</span>`;
+    const fruitLine=of?`<div class="optfruit">🍓 + ${of[0].split(",")[0]} <span style="color:var(--muted);font-weight:400">(optional)</span></div>`:"";
+    cards+=`<div class="day ${DONE[n]?'done':''}" data-d="${n}" data-base="${x.base}" data-new="${x.newf.length?1:0}" data-help="${of&&of[2]?1:0}" data-all="${x.allergens.map(a=>a[1]).join(' ')}">
+       <span class="done-dot"></span>
+       <span class="dnum">DAY ${n} · ${DOW[(n-1)%7]}</span>
+       <span class="base ${baseClass(x.base)}">${baseLabel(x.base)}</span>
+       <h4>${x.title}</h4>
+       <div class="ing">${ingNames}</div>
+       ${fruitLine}
+       <div class="fg">🍚 1–2 · 🍖 ½ · 🥦 ½ · 🍓 ½ servings</div>
+       <div class="badges">${bdg}</div>
+     </div>`;
+  }
+  sec.innerHTML=`<div class="wkhead"><h2>${w.title}</h2><span class="intro">${w.intro}</span></div>
+    <div class="wkbanner">${w.banner.map(b=>"• "+b).join("")}</div>
+    <div class="grid">${cards}</div>
+    ${shoppingHTML(w.days[0],w.days[1],w.title)}`;
+  weeksEl.appendChild(sec);
+});
+
+// stats
+const totalDishes=days.length;
+const bases={rice:0,oats:0,quinoa:0};days.forEach(x=>bases[x.base]++);
+const allergenIntros=days.reduce((s,x)=>s+x.newf.filter(f=>true).length&&0,0);
+const helpDays=Object.values(optFruit).filter(f=>f[2]).length;
+document.getElementById("stats").innerHTML=`
+ <div class="stat"><b>30</b><span>days planned</span></div>
+ <div class="stat"><b>5</b><span>allergen families</span></div>
+ <div class="stat"><b>${bases.rice}/${bases.oats}/${bases.quinoa}</b><span>rice / oats / quinoa</span></div>
+ <div class="stat"><b>4</b><span>food groups daily</span></div>
+ <div class="stat"><b>30</b><span>days with sweet fruit</span></div>
+ <div class="stat"><b>${helpDays}</b><span>💩 tummy-ease days</span></div>`;
+
+// modal
+const overlay=document.getElementById("overlay");const modal=document.getElementById("modal");
+function openDay(n){
+  const x=dayByNum[n];const of=optFruit[n];
+  let ings=x.ings.map(i=>`<tr><td>${i[0].split("(")[0].trim()}</td><td class="amt">${i[1]}</td><td class="role">${R[i[2]]||""}</td></tr>`).join("");
+  const cov=dayCoverage(n);
+  const catOrder=["Iron","Zinc","Protein","DHA/Omega-3","Iodine","Vitamin C"];
+  let covers=catOrder.filter(c=>cov.has(c)).map(c=>`<span class="cov">${c}</span>`).join("");
+  covers+= cov.has("Vitamin D")
+    ? `<span class="cov">Vitamin D</span>`
+    : `<span class="cov" style="background:#fdf0e6;color:#b65a33">Vitamin D · daily drops</span>`;
+  let fruitBlock=of?`<h5>🍓 Optional sweet fruit (for taste)</h5>
+      <table class="ingtable"><tr><td>${of[0]}</td><td class="amt">${of[1]}</td><td class="role">${of[2]?'eases constipation':'sweetness'}</td></tr></table>
+      <div style="font-size:.8rem;color:var(--muted);margin-top:4px">Stir in off the heat or offer alongside. ${of[2]?'<b style="color:#b65a33">Helps soften stools</b> (fiber + natural sorbitol).':'Swap for any sweet fruit baby enjoys.'}</div>`:"";
+  let bdg="";if(x.newf.length)bdg+=`<span class="bdg new">NEW: ${x.newf.join(", ")}</span> `;
+  x.allergens.forEach(a=>bdg+=`<span class="bdg ${a[1]}">⚠️ ${a[0]}</span> `);
+  modal.innerHTML=`
+    <div class="top">
+      <button class="closex" onclick="closeDay()">✕</button>
+      <div class="dnum">DAY ${n} · ${DOW[(n-1)%7]} · grain: ${baseLabel(x.base)} (${x.base==="bread"?"¼–½ slice":"½ tbsp dry"})</div>
+      <h3>${x.title}</h3>
+      <div class="baseinfo">${bdg}</div>
+    </div>
+    <div class="mbody">
+      <h5>🍽️ Balanced bowl — food groups &amp; servings</h5>
+      <table class="ingtable grouptbl">${["G","M","V","F"].map(k=>`<tr><td>${GMETA[k].icon} <b>${GMETA[k].label}</b></td><td class="amt">${GMETA[k].serv}</td><td class="role" style="text-align:left;color:var(--muted);white-space:normal">${(groupBreakdown(n)[k].join(", "))||"—"}</td></tr>`).join("")}</table>
+      <h5>Nutrients in this bowl (all from natural foods)</h5>
+      <div class="covers">${covers}</div>
+      <div style="font-size:.78rem;color:var(--muted);margin-top:6px">Iron, zinc, protein, iodine &amp; vitamin C come from food every day. <b>Vitamin D comes from the daily drops</b> (plus fish/egg days). DHA/omega-3 is a weekly target from oily fish, egg &amp; a pinch of ground flaxseed.</div>
+      <h5>Ingredients</h5>
+      <table class="ingtable">${ings}</table>
+      ${fruitBlock}
+      <h5>Method</h5>
+      <ol class="steps">${x.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
+      <div class="mnote">${x.note}</div>
+    </div>
+    <div class="foot">
+      <button class="markbtn ${DONE[n]?'is':''}" onclick="toggleDone(${n})">${DONE[n]?'✓ Done':'Mark day done'}</button>
+      <span style="font-size:.78rem;color:var(--muted)">Tip: refer to the master method at the top for base cooking times.</span>
+    </div>`;
+  overlay.classList.add("show");
+}
+function closeDay(){overlay.classList.remove("show");}
+function toggleDone(n){
+  DONE[n]=!DONE[n];localStorage.setItem("porridgeDone",JSON.stringify(DONE));
+  document.querySelector(`.day[data-d="${n}"]`).classList.toggle("done",!!DONE[n]);
+  openDay(n);
+}
+overlay.addEventListener("click",e=>{if(e.target===overlay)closeDay();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDay();});
+weeksEl.addEventListener("click",e=>{const c=e.target.closest(".day");if(c)openDay(+c.dataset.d);});
+
+// filters
+document.querySelectorAll(".chip").forEach(ch=>{
+  ch.addEventListener("click",()=>{
+    document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));
+    ch.classList.add("on");
+    const f=ch.dataset.f;
+    document.querySelectorAll(".day").forEach(d=>{
+      let show=true;
+      if(f==="all")show=true;
+      else if(f==="new")show=d.dataset.new==="1";
+      else if(f==="oats"||f==="quinoa")show=d.dataset.base===f;
+      else if(f==="help")show=d.dataset.help==="1";
+      else show=d.dataset.all.split(" ").includes(f);
+      d.classList.toggle("dim",!show);
+    });
+  });
+});
+
+// notes
+const notesEl=document.getElementById("notes");
+notesData.forEach((nd,i)=>{
+  const d=document.createElement("details");d.className="acc";if(i===0)d.open=true;
+  d.innerHTML=`<summary>${nd.t}<span class="chev">▶</span></summary><div class="body"><ul>${nd.items.map(it=>`<li>${it}</li>`).join("")}</ul></div>`;
+  notesEl.appendChild(d);
+});
+</script>
+</body>
+</html>

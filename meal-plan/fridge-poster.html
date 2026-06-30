@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baby Porridge Plan · Fridge Poster</title>
+<style>
+  @page { size: A4 landscape; margin: 6mm; }
+  :root{
+    --bg:#fdf8f1; --ink:#3a352f; --muted:#8a8278; --line:#ece2d4;
+    --terra:#e07a5f; --sage:#7fae97; --gold:#e0a64e; --lav:#a98fd0; --sky:#6aa9d6; --rose:#dd8aa0;
+    --egg:#e9b949; --dairy:#5a9bd4; --fish:#3fa6a0; --soy:#9b7cc4; --peanut:#bd8b5a; --wheat:#cda24a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#efe7da;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink)}
+  .sheet{
+    width:297mm;min-height:210mm;margin:14px auto;background:
+      radial-gradient(circle at 12% 8%, #fff6ea 0, transparent 38%),
+      radial-gradient(circle at 88% 92%, #fdeede 0, transparent 40%),
+      var(--bg);
+    padding:7mm 10mm 6mm;box-shadow:0 10px 40px rgba(0,0,0,.18);border-radius:10px;
+    border:3px solid #fff;outline:2px solid var(--terra);outline-offset:-9px;position:relative;
+  }
+  @media print{ body{background:#fff}
+    .sheet{box-shadow:none;margin:0;border-radius:0;width:auto;min-height:auto} .noprint{display:none!important} }
+
+  /* header */
+  .head{display:flex;align-items:center;gap:13px;margin:0 4px 6px}
+  .head .emoji{font-size:31px;line-height:1}
+  .head h1{margin:0;font-size:25px;letter-spacing:-.5px;color:var(--terra)}
+  .head .sub{margin:1px 0 0;font-size:11.5px;color:var(--muted)}
+  .head .right{margin-left:auto;text-align:right;font-size:11px;color:var(--muted);line-height:1.5}
+  .head .right b{color:var(--ink)}
+
+  /* week band */
+  .week{margin-bottom:3px}
+  .wkbar{display:flex;align-items:center;gap:8px;margin:0 0 2px}
+  .wkbar .tag{font-size:12px;font-weight:700;color:#fff;padding:2px 11px;border-radius:20px;letter-spacing:.3px}
+  .wkbar .note{font-size:10.5px;color:var(--muted)}
+  .w1 .tag{background:var(--gold)} .w2 .tag{background:var(--sage)} .w3 .tag{background:var(--sky)}
+  .w4 .tag{background:var(--lav)} .w5 .tag{background:var(--rose)}
+
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .day{background:#fff;border:1px solid var(--line);border-radius:9px;padding:5px 6px 4px;position:relative;
+       min-height:75px;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+  .w1 .day{border-top:3px solid var(--gold)} .w2 .day{border-top:3px solid var(--sage)}
+  .w3 .day{border-top:3px solid var(--sky)} .w4 .day{border-top:3px solid var(--lav)}
+  .w5 .day{border-top:3px solid var(--rose)}
+  .day .top{display:flex;align-items:center;gap:5px;margin-bottom:2px}
+  .day .dn{font-size:10px;font-weight:800;color:var(--muted)}
+  .day .star{font-size:9.5px}
+  .day .grain{margin-left:auto;font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;
+              color:#fff;padding:1px 5px;border-radius:9px}
+  .g-rice{background:var(--sage)} .g-brown{background:#9c6b4f} .g-oats{background:var(--gold)}
+  .g-quinoa{background:var(--lav)} .g-bread{background:#c08a5a}
+  .day h3{margin:1px 0 1px;font-size:10.5px;line-height:1.14;font-weight:700}
+  .day .ingline{margin:1px 0 auto;font-size:8.1px;line-height:1.25;color:var(--muted);
+       display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .day .foot{display:flex;align-items:center;gap:3px;margin-top:3px;flex-wrap:wrap}
+  .day .fruit{font-size:8.5px;color:#b65a33;font-weight:700;display:flex;align-items:center;gap:2px}
+  .day .dots{display:flex;gap:2px;margin-left:auto}
+  .dot{width:13px;height:13px;border-radius:50%;color:#fff;font-size:8px;font-weight:800;
+       display:flex;align-items:center;justify-content:center;line-height:1}
+  .d-E{background:var(--egg);color:#5a4708} .d-D{background:var(--dairy)} .d-W{background:var(--wheat);color:#4a3a12}
+  .d-F{background:var(--fish)} .d-S{background:var(--soy)} .d-P{background:var(--peanut)}
+
+  /* footer */
+  .foots{display:grid;grid-template-columns:1.15fr 1.5fr 1.5fr;gap:9px;margin-top:6px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 9px}
+  .panel h4{margin:0 0 4px;font-size:11px;color:var(--terra);letter-spacing:.2px;display:flex;align-items:center;gap:5px}
+  .panel .row{font-size:9.6px;color:var(--ink);line-height:1.5}
+  .serv{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:10px;font-weight:700}
+  .serv span{display:flex;align-items:center;gap:3px}
+  .legrow{display:flex;flex-wrap:wrap;gap:3px 9px;font-size:9px;align-items:center}
+  .legrow .chip{font-size:7.5px;font-weight:800;text-transform:uppercase;color:#fff;padding:1px 5px;border-radius:9px}
+  .legrow .mini{display:inline-flex;align-items:center;gap:3px}
+  .rules li{margin:1.5px 0}
+  .rules{margin:0;padding-left:14px;font-size:9.4px;line-height:1.45;columns:1}
+  .disc{font-size:8.4px;color:var(--muted);text-align:center;margin:7px 4px 0;font-style:italic}
+
+  .printbtn{position:fixed;top:14px;right:14px;z-index:9;background:var(--terra);color:#fff;border:none;
+            padding:10px 16px;border-radius:30px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(224,122,95,.4)}
+</style>
+</head>
+<body>
+<button class="printbtn noprint" onclick="window.print()">🖨️ Print / Save PDF</button>
+
+<div class="sheet">
+  <div class="head">
+    <div class="emoji">🍼</div>
+    <div>
+      <h1>Baby's 30-Day Porridge Plan</h1>
+      <p class="sub">One balanced bowl a day · 8 months · all-natural · a sweet fruit every day 🍓</p>
+    </div>
+    <div class="right">
+      <b>Daily base:</b> ½ tbsp grain &nbsp;·&nbsp; <b>Don't forget:</b> vitamin&nbsp;D drops 💧<br>
+      <b>Pinch of ground flaxseed</b> = natural omega-3 + iron + fibre
+    </div>
+  </div>
+
+  <div id="weeks"></div>
+
+  <div class="foots">
+    <div class="panel">
+      <h4>🍽️ Each bowl =</h4>
+      <div class="serv">
+        <span>🍚 Grains <b>1–2</b></span>
+        <span>🍖 Meat&nbsp;&amp;&nbsp;alt <b>½</b></span>
+        <span>🥦 Veg <b>½</b></span>
+        <span>🍓 Fruit <b>½</b></span>
+      </div>
+      <div class="row" style="margin-top:5px">Iron · Zinc · Protein · Omega-3 · Iodine · Vitamin&nbsp;C from food daily. Vitamin&nbsp;D from drops 💧.</div>
+    </div>
+
+    <div class="panel">
+      <h4>🔑 Key</h4>
+      <div class="legrow" style="margin-bottom:4px">
+        <span class="mini"><span class="chip g-rice">Rice</span></span>
+        <span class="mini"><span class="chip g-brown">Brown</span></span>
+        <span class="mini"><span class="chip g-oats">Oats</span></span>
+        <span class="mini"><span class="chip g-quinoa">Quinoa</span></span>
+        <span class="mini"><span class="chip g-bread">Bread</span></span>
+      </div>
+      <div class="legrow">
+        <span class="mini"><span class="dot d-E">E</span>Egg</span>
+        <span class="mini"><span class="dot d-D">D</span>Dairy</span>
+        <span class="mini"><span class="dot d-W">W</span>Wheat</span>
+        <span class="mini"><span class="dot d-F">F</span>Fish</span>
+        <span class="mini"><span class="dot d-S">S</span>Soy</span>
+        <span class="mini"><span class="dot d-P">P</span>Peanut</span>
+      </div>
+      <div class="legrow" style="margin-top:4px">
+        <span class="mini">⭐ new food to introduce &amp; watch</span>
+        <span class="mini">💩 helps with constipation</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h4>⚠️ Golden rules</h4>
+      <ul class="rules">
+        <li><b>No honey, salt or sugar</b> before 12 months.</li>
+        <li>Introduce <b>one new food / allergen at a time</b>, on a calm morning — watch 2–3 days.</li>
+        <li>Everything <b>smooth or soft-mashed</b>; check fish carefully for bones.</li>
+        <li>Pair iron foods with a <b>vitamin-C fruit/veg</b>; keep big dairy off iron days.</li>
+        <li><b>Keep vitamin D drops</b> going; breastmilk feeds continue as usual.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="disc">💛 Not medical advice — a planning guide. Check allergens, supplements &amp; any constipation concerns with your pediatrician. Severe allergic reaction → seek emergency care.</p>
+</div>
+
+<script>
+// d: day, base, t: short title, ing: brief ingredients, al: allergen codes, nf: new-food, fr: fruit, tummy: eases constipation
+const D=[
+ {d:1,base:"rice",t:"Lentil & Sweet Potato",ing:"Lentils · flaxseed · sweet potato · banana",al:[],nf:1,fr:"Pear",tummy:1},
+ {d:2,base:"rice",t:"Egg-Yolk Lentil",ing:"Lentils · egg yolk · flaxseed · broccoli",al:["E"],nf:1,fr:"Dragon fruit",tummy:1},
+ {d:3,base:"oats",t:"Chickpea Oat",ing:"Chickpeas · flaxseed · strawberry · pepper",al:[],nf:1,fr:"Mango",tummy:0},
+ {d:4,base:"rice",t:"Beef & Egg Sunrise",ing:"Beef · egg · tomato · peas",al:["E"],nf:1,fr:"Papaya",tummy:1},
+ {d:5,base:"quinoa",t:"Lentil & Pea Kichdi",ing:"Lentils · flaxseed · peas · banana",al:[],nf:1,fr:"Blueberry",tummy:0},
+ {d:6,base:"rice",t:"Beef & Egg Greens",ing:"Beef · egg · broccoli · cantaloupe",al:["E"],nf:0,fr:"Dragon fruit",tummy:1},
+ {d:7,base:"brown",t:"Chickpea Sweet-Potato",ing:"Chickpeas · flaxseed · strawberry · sweet potato",al:[],nf:1,fr:"Prune",tummy:1},
+
+ {d:8,base:"rice",t:"Yogurt & Lentil",ing:"Lentils · yogurt · flaxseed · pepper",al:["D"],nf:1,fr:"Pear",tummy:1},
+ {d:9,base:"oats",t:"Lamb & Egg",ing:"Lamb · egg · tomato · peas",al:["E"],nf:1,fr:"Mango",tummy:0},
+ {d:10,base:"rice",t:"White Bean & Yogurt",ing:"White beans · flaxseed · yogurt · broccoli",al:["D"],nf:1,fr:"Dragon fruit",tummy:1},
+ {d:11,base:"quinoa",t:"Beef, Cheese & Broccoli",ing:"Beef · cheese · broccoli · kiwi",al:["D"],nf:1,fr:"Peach",tummy:0},
+ {d:12,base:"brown",t:"Chickpea & Egg",ing:"Chickpeas · egg · strawberry · sweet potato",al:["E"],nf:0,fr:"Kiwi",tummy:1},
+ {d:13,base:"bread",t:"Lamb & Pepper Bread",ing:"Lamb · flaxseed · banana · pepper",al:["W"],nf:1,fr:"Dragon fruit",tummy:1},
+ {d:14,base:"rice",t:"Lentil Pea Comfort",ing:"Lentils · flaxseed · banana · peas",al:[],nf:0,fr:"Prune",tummy:1},
+
+ {d:15,base:"rice",t:"Salmon & Lentil",ing:"Lentils · salmon · broccoli",al:["F"],nf:1,fr:"Mango",tummy:0},
+ {d:16,base:"oats",t:"Chicken & Yogurt",ing:"Chicken · flaxseed · yogurt · pepper",al:["D"],nf:1,fr:"Dragon fruit",tummy:1},
+ {d:17,base:"brown",t:"Chickpea & Egg Tomato",ing:"Chickpeas · egg · tomato · sweet potato",al:["E"],nf:0,fr:"Pear",tummy:1},
+ {d:18,base:"quinoa",t:"Beef, Cod & Pea",ing:"Beef · cod · peas · kiwi",al:["F"],nf:1,fr:"Blueberry",tummy:0},
+ {d:19,base:"rice",t:"Salmon & Lamb Power",ing:"Lamb · salmon · strawberry · broccoli",al:["F"],nf:0,fr:"Papaya",tummy:1},
+ {d:20,base:"oats",t:"Lentil & Egg",ing:"Lentils · egg · banana · pepper",al:["E"],nf:0,fr:"Dragon fruit",tummy:1},
+ {d:21,base:"bread",t:"Chicken & Yogurt Bread",ing:"Chicken · flaxseed · yogurt · tomato",al:["D","W"],nf:0,fr:"Peach",tummy:0},
+
+ {d:22,base:"rice",t:"Tofu & Yogurt",ing:"Tofu · flaxseed · yogurt · pepper",al:["S","D"],nf:1,fr:"Pear",tummy:1},
+ {d:23,base:"oats",t:"Salmon & Lentil",ing:"Lentils · salmon · broccoli",al:["F"],nf:0,fr:"Dragon fruit",tummy:1},
+ {d:24,base:"brown",t:"Chicken & Egg Sweet-Potato",ing:"Chicken · egg · tomato · sweet potato",al:["E"],nf:0,fr:"Mango",tummy:0},
+ {d:25,base:"quinoa",t:"Peanut-Butter Chickpea",ing:"Chickpeas · peanut butter · sweet potato · strawberry",al:["P"],nf:1,fr:"Papaya",tummy:1},
+ {d:26,base:"rice",t:"Tofu & Cod",ing:"Tofu · cod · flaxseed · peas",al:["S","F"],nf:0,fr:"Dragon fruit",tummy:1},
+ {d:27,base:"oats",t:"Beef & Yogurt",ing:"Beef · flaxseed · yogurt · pepper",al:["D"],nf:0,fr:"Peach",tummy:0},
+ {d:28,base:"rice",t:"Salmon & Lentil Greens",ing:"Lentils · salmon · broccoli",al:["F"],nf:0,fr:"Prune",tummy:1},
+
+ {d:29,base:"brown",t:"Sardine & Chickpea",ing:"Chickpeas · sardine · tomato · broccoli",al:["F"],nf:1,fr:"Mango",tummy:0},
+ {d:30,base:"oats",t:"Beef, Egg & Yogurt 🎉",ing:"Beef · egg · yogurt · pepper",al:["E","D"],nf:0,fr:"Dragon fruit",tummy:1},
+];
+const WK=[
+ {cls:"w1",tag:"WEEK 1 · Egg",note:"new: lentils, flaxseed, chickpeas, beef, egg",rng:[1,7]},
+ {cls:"w2",tag:"WEEK 2 · Dairy + Wheat",note:"new: yogurt, lamb, beans, cheese, brown rice, bread",rng:[8,14]},
+ {cls:"w3",tag:"WEEK 3 · Fish",note:"new: salmon, chicken, cod",rng:[15,21]},
+ {cls:"w4",tag:"WEEK 4 · Soy + Peanut",note:"new: tofu, peanut butter",rng:[22,28]},
+ {cls:"w5",tag:"DAYS 29–30 · Bonus",note:"new: sardines · then keep rotating + new textures",rng:[29,30]},
+];
+const GLBL={rice:"Rice",brown:"Brown",oats:"Oats",quinoa:"Quinoa",bread:"Bread"};
+const byD={}; D.forEach(x=>byD[x.d]=x);
+
+const weeksEl=document.getElementById("weeks");
+WK.forEach(w=>{
+  let cells="";
+  for(let n=w.rng[0];n<=w.rng[1];n++){
+    const x=byD[n];
+    const dots=x.al.map(a=>`<span class="dot d-${a}">${a}</span>`).join("");
+    cells+=`<div class="day">
+      <div class="top">
+        <span class="dn">DAY ${n}</span>${x.nf?`<span class="star">⭐</span>`:""}
+        <span class="grain g-${x.base}">${GLBL[x.base]}</span>
+      </div>
+      <h3>${x.t}</h3>
+      <div class="ingline">${x.ing}</div>
+      <div class="foot">
+        <span class="fruit">🍓 ${x.fr}${x.tummy?" 💩":""}</span>
+        <span class="dots">${dots}</span>
+      </div>
+    </div>`;
+  }
+  weeksEl.insertAdjacentHTML("beforeend",
+   `<div class="week ${w.cls}">
+      <div class="wkbar"><span class="tag">${w.tag}</span><span class="note">${w.note}</span></div>
+      <div class="grid">${cells}</div>
+    </div>`);
+});
+</script>
+</body>
+</html>
